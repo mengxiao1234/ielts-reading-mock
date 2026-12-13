@@ -7,9 +7,11 @@
 
 | 文件 | 适合谁 |
 | --- | --- |
-| **`IELTS-Reading-Mock-1.0.0-win-x64.zip`（推荐）** | 所有人。解压一次，双击 `IELTS Reading Mock.exe` |
-| `IELTS-Reading-Mock-1.0.0-portable.exe` | 想只要一个文件时用；首次启动会先自解压（较慢） |
+| **`IELTS-Reading-Mock-1.0.0-win-x64.zip`** | 所有人。解压一次，双击 `IELTS Reading Mock.exe` |
 | `SHA256SUMS.txt` | 想核对下载是否完整/是否被篡改时用 |
+
+> 想要「单文件 exe」可以自己打：`pnpm electron:build`（产物在 `release/`）。
+> 它的首次启动要先自解压，个别安全策略严的机器会拦，所以 Release 里只放 zip。
 
 ## 三步开始
 
@@ -64,6 +66,4 @@ Get-FileHash .\IELTS-Reading-Mock-1.0.0-win-x64.zip -Algorithm SHA256
 ## 已知限制
 
 - 未签名 → 首次运行会有一次系统提示（见上）。
-- 单文件 `portable.exe` 首次启动需要自解压，慢于 zip 版；个别安全策略较严的机器可能拦截自解压，
-  此时请改用 zip 版。
 - AI 出题需要你自己准备一个 OpenAI 兼容接口（默认 DeepSeek）和 API key。

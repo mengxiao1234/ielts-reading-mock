@@ -16,8 +16,9 @@
 | 文件 | 用哪个 |
 | --- | --- |
 | **`IELTS-Reading-Mock-1.0.0-win-x64.zip`** | 首选。解压一次就能用 |
-| `IELTS-Reading-Mock-1.0.0-portable.exe` | 只想下载一个文件时用；首次启动要先自解压，稍慢 |
 | `SHA256SUMS.txt` | 想核对文件是否完整 / 是否被改过 |
+
+> 想要「单文件 exe」可以自己打包：`pnpm electron:build`（产物在 `release/`）。
 
 > 只支持 Windows 10/11 x64。Mac / Linux 用户可以克隆源码自行打包（见文末）。
 
