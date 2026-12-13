@@ -1,0 +1,47 @@
+{
+  "name": "ielts-reading-mock",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "IELTS Computer-Delivered Reading mock practice tool",
+  "author": "mengxiao1234",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mengxiao1234/ielts-reading-mock.git"
+  },
+  "homepage": "https://github.com/mengxiao1234/ielts-reading-mock#readme",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "serve": "node serve.mjs",
+    "serve:stop": "node serve.mjs --stop",
+    "serve-check": "node scripts/serve-check.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node scripts/unit-test.mjs",
+    "smoke": "node scripts/smoke-test.mjs",
+    "live-check": "node scripts/live-check.mjs",
+    "ui-test": "node scripts/ui-test.mjs",
+    "electron": "electron .",
+    "electron:pack": "pnpm build && electron-builder --win --dir",
+    "electron:build": "pnpm electron:pack && powershell -ExecutionPolicy Bypass -File scripts/build-portable.ps1",
+    "electron:zip": "pnpm electron:pack && powershell -ExecutionPolicy Bypass -File scripts/build-portable.ps1 -Zip",
+    "electron:check": "node scripts/electron-check.mjs",
+    "electron:check:exe": "node scripts/electron-check.mjs --from-exe"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11"
+  }
+}

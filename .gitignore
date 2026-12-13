@@ -1,0 +1,19 @@
+# Dependencies and build output are regenerated, never committed.
+node_modules/
+node_modules.old/
+dist/
+release/
+.cache/
+.pnpm-store/
+
+# Local test/run artefacts
+.chrome-profile/
+.electron-check-profile/
+.electron-*-profile/
+*.log
+.serve.log
+
+# Editor / OS noise
+.DS_Store
+Thumbs.db
+*.swp

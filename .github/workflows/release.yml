@@ -1,0 +1,63 @@
+name: release
+
+# Builds the Windows package on a tag and attaches it to the GitHub release.
+# Manual runs (workflow_dispatch) only upload the artifact, they do not publish.
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build renderer, package app, zip it
+        run: pnpm electron:zip
+
+      - name: Write checksums
+        shell: pwsh
+        run: |
+          $release = "release"
+          Get-ChildItem $release -File |
+            Where-Object { $_.Extension -in @(".zip", ".exe") } |
+            ForEach-Object {
+              $hash = (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower()
+              "$hash  $($_.Name)"
+            } | Set-Content (Join-Path $release "SHA256SUMS.txt") -Encoding ASCII
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-x64
+          path: |
+            release/*.zip
+            release/*.exe
+            release/SHA256SUMS.txt
+
+      - name: Attach files to the release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          body_path: RELEASE-NOTES.md
+          files: |
+            release/*.zip
+            release/SHA256SUMS.txt

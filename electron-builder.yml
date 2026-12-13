@@ -1,0 +1,53 @@
+# electron-builder configuration for the Windows desktop build.
+#
+# The package contains only what the app needs at runtime:
+#   - the built renderer (dist/),
+#   - the Electron shell (electron/),
+#   - package.json (main entry, name, version).
+# Source, tests, scripts, screenshots, the dev launcher and node_modules stay out,
+# which keeps the portable exe small.
+
+appId: com.ieltsreading.mock
+productName: IELTS Reading Mock
+copyright: Local practice tool - free to copy and share
+
+directories:
+  output: release
+  buildResources: build
+
+files:
+  - package.json
+  - dist/**/*
+  - electron/**/*
+  - build/icon.ico
+  # Source maps and TypeScript sources are development-only.
+  - '!**/*.map'
+  - '!**/*.ts'
+  - '!**/*.tsx'
+  # react/react-dom are bundled into dist/ by Vite; the main process needs no
+  # node_modules at all, so none of it ships.
+  - '!node_modules/**'
+
+asar: true
+compression: maximum
+npmRebuild: false
+
+win:
+  target:
+    - target: portable
+      arch:
+        - x64
+  icon: build/icon.ico
+  executableName: IELTS-Reading-Mock
+  # No code signing certificate is used, so no publisher identity is claimed.
+  forceCodeSigning: false
+  # Skip the certificate/toolchain download and the exe resource edit it needs.
+  # (This machine's token cannot create the symlinks inside that tool package.)
+  signAndEditExecutable: false
+
+portable:
+  artifactName: IELTS-Reading-Mock-${version}-portable.${ext}
+  # No UAC prompt: the app is a single-user practice tool.
+  requestExecutionLevel: user
+  # One folder in %TEMP% per version, so a second launch reuses the extraction.
+  unpackDirName: IELTS-Reading-Mock-${version}

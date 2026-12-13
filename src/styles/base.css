@@ -1,0 +1,112 @@
+/* ------------------------------------------------------------------ *
+ * Reset + baseline
+ * ------------------------------------------------------------------ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: var(--fs-base);
+  color: var(--c-ink);
+  background: var(--c-page);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--c-blue-400);
+  outline-offset: 1px;
+}
+
+/* IELTS keeps scrollbars visible rather than overlay-styled. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #a9b8c9 var(--c-surface-2);
+}
+
+*::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+*::-webkit-scrollbar-track {
+  background: var(--c-surface-2);
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #a9b8c9;
+  border: 3px solid var(--c-surface-2);
+  border-radius: 6px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: #8c9db1;
+}
+
+/* Selection colour inside the passage. */
+.passage-body ::selection {
+  background: #bcd9f5;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* `hidden` must always win.
+ *
+ * The answer key of a generated set is kept in the DOM and collapsed with the
+ * `hidden` attribute (so it stays selectable and testable). A component style
+ * that happened to set `display` on that element would silently un-collapse it,
+ * so the attribute is enforced here instead of being trusted to the UA sheet. */
+[hidden] {
+  display: none !important;
+}
