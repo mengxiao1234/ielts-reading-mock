@@ -11,7 +11,7 @@
 
 ## 下载
 
-到 [Releases](../../releases/latest) 页面下载：
+到 [Releases](https://github.com/mengxiao1234/ielts-reading-mock/releases/latest) 页面下载：
 
 | 文件 | 用哪个 |
 | --- | --- |
