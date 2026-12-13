@@ -1,11 +1,16 @@
 # pnpm 11 reads these settings from this file, not from package.json or .npmrc.
 #
-# nodeLinker: hoisted — this machine's filesystem layer does not canonicalise
-# directory junctions (fs.realpathSync on a junction returns the junction path),
-# so Node's resolver cannot walk up out of pnpm's default symlinked node_modules
-# to reach vite's transitive dependencies (esbuild, rollup, postcss). A flat,
-# npm-style layout uses real directories and resolves correctly.
+# nodeLinker: hoisted — the original development machine's filesystem layer does
+# not canonicalise directory junctions (fs.realpathSync on a junction returns the
+# junction path), so Node's resolver cannot walk up out of pnpm's default
+# symlinked node_modules to reach vite's transitive dependencies (esbuild, rollup,
+# postcss). A flat, npm-style layout uses real directories and resolves correctly.
 nodeLinker: hoisted
 
+# pnpm 11 refuses to run dependency install scripts unless they are listed here.
+#   - esbuild: needed by Vite to unpack its platform binary;
+#   - electron: its postinstall downloads the Electron runtime that
+#     electron-builder packs into the exe.
 allowBuilds:
   esbuild: true
+  electron: true
